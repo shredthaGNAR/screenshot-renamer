@@ -1,0 +1,9 @@
+node_modules
+raycast-env.d.ts
+.raycast-swift-build
+swift/.build
+assets/screenshot-namer
+*.log
+.DS_Store
+dist
+*.bak

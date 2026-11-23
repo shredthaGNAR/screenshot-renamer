@@ -1,0 +1,43 @@
+# Screenshot Renamer settings, read on every run, so no reload is needed.
+# Installed to ~/.config/screenshot-renamer/config
+
+# Folder to watch. Empty = whatever macOS screenshots are set to save to.
+# If you change it, also change WatchPaths in the launchd plist.
+SCREENSHOTS_DIR=
+
+# Maximum words in the new name (1-12).
+MAX_WORDS=8
+
+# kebab = tivimate-dashboard-with-account-options.png
+# snake = tivimate_dashboard_with_account_options.png
+# title = TiviMate Dashboard With Account Options.png
+# lower = tivimate dashboard with account options.png
+NAME_STYLE=kebab
+
+# none     = no date in the name
+# date     = 2026-11-12-tivimate-dashboard...
+# datetime = 2026-11-12-2153-tivimate-dashboard...
+DATE_PREFIX=none
+
+# 1 = only files with the default macOS screenshot name.
+# 0 = any new image dropped into the folder.
+ONLY_SCREENSHOTS=1
+
+# Notification with the new name after each rename.
+NOTIFY=1
+# Optional sound, e.g. Glass, Ping, Pop, Tink. Empty = silent.
+NOTIFY_SOUND=
+# Also notify when the model is unavailable or a file cannot be named.
+NOTIFY_FAILURES=1
+
+# Ignore screenshots older than this, so an old backlog is never touched.
+MAX_AGE_HOURS=24
+
+# Give up on a single file after this many failed attempts.
+MAX_ATTEMPTS=4
+
+# When Apple Intelligence fails, wait this long before trying again.
+BACKOFF_MINUTES=10
+
+# Path to the screenshot-namer helper. Empty = find it automatically.
+NAMER=

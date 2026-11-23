@@ -1,0 +1,172 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "screenshot-renamer",
+  "title": "Screenshot Renamer",
+  "description": "Renames screenshots to a short description of what they show, using Apple's on-device model. Nothing leaves the Mac.",
+  "icon": "extension-icon.png",
+  "author": "lucmckay",
+  "categories": [
+    "Productivity",
+    "System"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "watch-screenshots",
+      "title": "Watch Screenshots",
+      "subtitle": "Screenshot Renamer",
+      "description": "Runs in the background and renames screenshots as they land in your screenshot folder.",
+      "mode": "no-view",
+      "interval": "30s"
+    },
+    {
+      "name": "rename-screenshots",
+      "title": "Rename Screenshots",
+      "subtitle": "Screenshot Renamer",
+      "description": "Browse recent screenshots, rename them on demand, and undo renames.",
+      "mode": "view"
+    },
+    {
+      "name": "rename-selected",
+      "title": "Rename Selected Screenshots",
+      "subtitle": "Screenshot Renamer",
+      "description": "Renames the images currently selected in Finder.",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "screenshotFolder",
+      "title": "Screenshot Folder",
+      "description": "Where macOS saves screenshots. Leave empty to read it from the system screen capture setting.",
+      "type": "directory",
+      "required": false
+    },
+    {
+      "name": "autoRename",
+      "label": "Rename new screenshots automatically",
+      "title": "Background Watcher",
+      "description": "When off, the Watch Screenshots command does nothing and you rename on demand instead.",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "onlyScreenshots",
+      "label": "Only rename actual screenshots",
+      "title": "Scope",
+      "description": "Uses the Spotlight screen-capture flag and the macOS default filename pattern. Turn off to rename every new image in the folder.",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "maxWords",
+      "title": "Words in Name",
+      "description": "Maximum number of words in the generated file name.",
+      "type": "dropdown",
+      "required": false,
+      "default": "8",
+      "data": [
+        {
+          "title": "4 words",
+          "value": "4"
+        },
+        {
+          "title": "5 words",
+          "value": "5"
+        },
+        {
+          "title": "6 words",
+          "value": "6"
+        },
+        {
+          "title": "7 words",
+          "value": "7"
+        },
+        {
+          "title": "8 words",
+          "value": "8"
+        }
+      ]
+    },
+    {
+      "name": "nameStyle",
+      "title": "Name Style",
+      "description": "How the words are joined together.",
+      "type": "dropdown",
+      "required": false,
+      "default": "kebab",
+      "data": [
+        {
+          "title": "kebab-case",
+          "value": "kebab"
+        },
+        {
+          "title": "snake_case",
+          "value": "snake"
+        },
+        {
+          "title": "Title Case With Spaces",
+          "value": "title"
+        },
+        {
+          "title": "lower case with spaces",
+          "value": "lower"
+        }
+      ]
+    },
+    {
+      "name": "datePrefix",
+      "title": "Date Prefix",
+      "description": "Optional timestamp in front of the description, taken from when the screenshot was taken.",
+      "type": "dropdown",
+      "required": false,
+      "default": "none",
+      "data": [
+        {
+          "title": "None",
+          "value": "none"
+        },
+        {
+          "title": "2026-09-01",
+          "value": "date"
+        },
+        {
+          "title": "2026-09-01-1055",
+          "value": "datetime"
+        }
+      ]
+    },
+    {
+      "name": "notify",
+      "label": "Show a HUD when a screenshot is renamed",
+      "title": "Notifications",
+      "type": "checkbox",
+      "required": false,
+      "default": true,
+      "description": "Shows a brief heads-up display each time the background watcher renames a screenshot."
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.1.3",
+    "@raycast/utils": "^2.3.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.0.4",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "npm run build:swift && ray build",
+    "build:swift": "swift build --package-path swift -c release && cp swift/.build/release/screenshot-namer assets/screenshot-namer && chmod +x assets/screenshot-namer",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish",
+    "install:agent": "npm run build:swift && zsh launchd/install.sh"
+  }
+}
